@@ -1,0 +1,261 @@
+import React, { useEffect, useState } from 'react';
+import FloatingLines from './components/FloatingLines/FloatingLines';
+
+function App() {
+  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
+  useEffect(() => {
+    // Replace feather icons on each render if needed, or better use react-feather
+    if (window.feather) {
+      window.feather.replace();
+    }
+  }, []);
+
+  return (
+    <div className="app-wrapper">
+      {/* Navigation */}
+      <nav className={`glass nav-bar ${scrolled ? 'scrolled' : ''}`}>
+        <div className="container nav-container">
+          <div className="logo">
+            <span className="logo-text">LICRED</span>
+            <span className="logo-tag">advice solution</span>
+          </div>
+          <ul className="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <button onClick={toggleTheme} className="theme-toggle" title="Alternar tema">
+              <i data-feather={theme === 'light' ? 'moon' : 'sun'}></i>
+            </button>
+            <a href="https://wa.me/5519981680721" className="btn btn-primary">Entrar em contato</a>
+          </div>
+          <button className="mobile-menu-btn">
+            <i data-feather="menu"></i>
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="hero">
+        <div className="hero-bg">
+          <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}>
+            <FloatingLines 
+              enabledWaves={["top","middle","bottom"]}
+              lineCount={5}
+              lineDistance={5}
+              bendRadius={5}
+              bendStrength={-0.5}
+              interactive={true}
+              parallax={true}
+              linesGradient={theme === 'light' ? ['#0ced1b', '#07cf39', '#ffffff'] : ['#0ced1b', '#07cf39', '#0F172A']}
+            />
+          </div>
+        </div>
+        <div className="container hero-container">
+          <div className="hero-content">
+            <span className="badge">Especialista desde 2007</span>
+            <h1>Está com financiamento atrasado?</h1>
+            <p>Precisa quitar o financiamento do seu veículo e não sabe por onde começar? Você está no lugar certo! Conseguimos até 70% de desconto em negociações bancárias.</p>
+            <div className="hero-actions">
+              <a href="#contato" className="btn btn-large btn-primary glow-primary">Atendimento Online Personalizado</a>
+              <a href="#servicos" className="btn btn-large btn-outline">Ver como funciona</a>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <div className="video-container glass" style={{ boxShadow: '0 20px 50px -20px rgba(16, 185, 129, 0.5)' }}>
+              <video className="video-element" controls poster="licred.png" autoPlay muted loop playsInline>
+                <source src="https://licred.com/wp-content/uploads/2024/11/LICRED.mp4" type="video/mp4" />
+                Seu navegador não suporta o formato de vídeo.
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="stats">
+        <div className="container stats-grid glass">
+          <div className="stat-item">
+            <i data-feather="shield"></i>
+            <h3>Confiança</h3>
+            <p>Há mais de 15 anos nossos clientes confiam em nosso trabalho.</p>
+          </div>
+          <div className="stat-item">
+            <i data-feather="clock"></i>
+            <h3>Experiência</h3>
+            <p>Desde 2007 fazendo acordos conciliatórios com bancos.</p>
+          </div>
+          <div className="stat-item">
+            <i data-feather="award"></i>
+            <h3>Excelência</h3>
+            <p>Acompanhamos o processo do início ao fim com perfeição.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="servicos" className="services">
+        <div className="container">
+          <div className="section-header">
+            <h2>Como Trabalhamos</h2>
+            <p>Um processo transparente e eficiente para garantir o melhor resultado.</p>
+          </div>
+          <div className="services-grid">
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="clipboard"></i></div>
+              <h4>Avaliação</h4>
+              <p>Analisamos seu contrato e encontramos a melhor forma de negociar.</p>
+            </div>
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="truck"></i></div>
+              <h4>Análise do Carro</h4>
+              <p>Verificamos o histórico do veículo e seu valor de mercado.</p>
+            </div>
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="file-text"></i></div>
+              <h4>Proposta</h4>
+              <p>Fazemos uma proposta baseada na sua realidade financeira.</p>
+            </div>
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="mail"></i></div>
+              <h4>Envio de Documentos</h4>
+              <p>Cuidamos de toda a burocracia documental com agilidade.</p>
+            </div>
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="edit-3"></i></div>
+              <h4>Certificação</h4>
+              <p>Agendamos a visita ao cartório para formalizar o contrato.</p>
+            </div>
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="key"></i></div>
+              <h4>Sua Segurança</h4>
+              <p>Protegemos seu veículo enquanto o banco tenta a apreensão.</p>
+            </div>
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="trending-down"></i></div>
+              <h4>Negociação</h4>
+              <p>Reduzimos sua dívida drasticamente em tempo recorde.</p>
+            </div>
+            <div className="service-card glass">
+              <div className="icon-box"><i data-feather="check-circle"></i></div>
+              <h4>Pagamento</h4>
+              <p>Após o pagamento, o acordo é finalizado com total segurança.</p>
+            </div>
+          </div>
+          <div className="cta-center">
+            <a href="https://wa.me/5519981680721" className="btn btn-large btn-accent">Quero me livrar das dívidas</a>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="sobre" className="about">
+        <div className="container about-container">
+          <div className="about-image">
+            <div className="image-stack">
+              <img src="/about-1.jpg" alt="Licred Atendimento" className="img-1 glass" />
+              <img src="/about-2.jpg" alt="Acordo de Sucesso" className="img-2 glass" />
+            </div>
+          </div>
+          <div className="about-content">
+            <h2>Conheça um pouco <span>sobre nós</span></h2>
+            <p>Desde 2007, a LICRED é especialista em acordos bancários, ajudando clientes a negociar suas dívidas de forma ética com escritórios de advocacia. Proporcionamos tranquilidade e segurança, com descontos que podem chegar a 70%.</p>
+            <div className="about-stats">
+              <div className="stat">
+                <span className="num">+2000</span>
+                <span className="label">Negociações Feitas</span>
+              </div>
+              <div className="stat">
+                <span className="num">100%</span>
+                <span className="label">De Satisfação</span>
+              </div>
+            </div>
+            <ul className="benefits-list">
+              <li><i data-feather="check"></i> Experiência consolidada</li>
+              <li><i data-feather="check"></i> Acompanhamento completo</li>
+              <li><i data-feather="check"></i> Proteção de patrimônio</li>
+              <li><i data-feather="check"></i> Atendimento personalizado</li>
+            </ul>
+            <a href="https://wa.me/5519981680721" className="btn btn-primary">Quero falar com um especialista</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contato" className="contact">
+        <div className="container">
+          <div className="contact-grid glass">
+            <div className="contact-info">
+              <h2>Atendimentos <span>Flash</span></h2>
+              <p>Preencha os dados e entraremos em contato o mais rápido possível.</p>
+              <div className="contact-details">
+                <div className="detail-item">
+                  <i data-feather="mail"></i>
+                  <span>contato@licred.com</span>
+                </div>
+                <div className="detail-item">
+                  <i data-feather="phone"></i>
+                  <span>(19) 98168-0721</span>
+                </div>
+                <div className="social-links">
+                  <a href="#"><i data-feather="facebook"></i></a>
+                  <a href="#"><i data-feather="instagram"></i></a>
+                  <a href="https://wa.me/5519981680721"><i data-feather="message-circle"></i></a>
+                </div>
+              </div>
+            </div>
+            <form className="contact-form">
+              <div className="form-group">
+                <input type="text" placeholder="Seu Nome" required />
+              </div>
+              <div className="form-group">
+                <input type="tel" placeholder="Seu WhatsApp" required />
+              </div>
+              <div className="form-group">
+                <textarea placeholder="Como podemos te ajudar?" rows="4"></textarea>
+              </div>
+              <button type="submit" className="btn btn-primary btn-full">Enviar Mensagem</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer>
+        <div className="container footer-container">
+          <div className="footer-logo">
+            <span className="logo-text">LICRED</span>
+            <p>&copy; 2026 Licred Advice Solution. Todos os direitos reservados.</p>
+          </div>
+          <div className="footer-links">
+            <a href="#">Privacidade</a>
+            <a href="#">Termos de Uso</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
