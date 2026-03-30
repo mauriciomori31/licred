@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Clock,
   Mesh,
@@ -250,6 +250,16 @@ export default function FloatingLines({
   mixBlendMode = 'screen'
 }) {
   const containerRef = useRef(null);
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const isVisibleRef = useRef(true);
+  const isIntersectingRef = useRef(true);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobileDevice(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
+    };
+    checkMobile();
+  }, []);
   const targetMouseRef = useRef(new Vector2(-1000, -1000));
   const currentMouseRef = useRef(new Vector2(-1000, -1000));
   const targetInfluenceRef = useRef(0);
@@ -422,8 +432,38 @@ export default function FloatingLines({
     }
 
     let raf = 0;
-    const renderLoop = () => {
+    let lastFrameTime = 0;
+    const mobileFPS = 30;
+    const frameInterval = 1000 / mobileFPS;
+
+    // Visibility and Intersection logic
+    const handleVisibilityChange = () => {
+      isVisibleRef.current = !document.hidden;
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isIntersectingRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(container);
+
+    const renderLoop = (time) => {
       if (!active) return;
+      raf = requestAnimationFrame(renderLoop);
+
+      // Condition to skip frame: not visible OR not intersecting OR cap FPS on mobile
+      if (!isVisibleRef.current || !isIntersectingRef.current) {
+        return;
+      }
+
+      if (isMobileDevice) {
+        const delta = time - lastFrameTime;
+        if (delta < frameInterval) return;
+        lastFrameTime = time - (delta % frameInterval);
+      }
 
       uniforms.iTime.value = clock.getElapsedTime();
 
@@ -441,14 +481,15 @@ export default function FloatingLines({
       }
 
       renderer.render(scene, camera);
-      raf = requestAnimationFrame(renderLoop);
     };
-    renderLoop();
+    raf = requestAnimationFrame(renderLoop);
 
     return () => {
       active = false;
 
       cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      observer.disconnect();
 
       if (ro) ro.disconnect();
 

@@ -160,11 +160,30 @@ button {
     padding: 0 !important;
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-image {
+    height: 48px !important;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-info {
+    display: flex;
+    flex-direction: column;
+}
+
 .logo-text {
     font-size: 1.5rem;
     font-weight: 800;
     color: var(--clr-primary);
     letter-spacing: -1px;
+    line-height: 1;
 }
 
 .logo-tag {
@@ -172,7 +191,7 @@ button {
     color: var(--clr-text-muted);
     text-transform: uppercase;
     display: block;
-    margin-top: -5px;
+    margin-top: 2px;
 }
 
 .nav-links {
@@ -322,8 +341,9 @@ button {
 }
 
 .video-container {
-    aspect-ratio: 16/9;
-    width: 100%;
+    width: 273px;
+    height: 487px;
+    margin: 0 auto;
     border-radius: 20px;
     overflow: hidden;
     position: relative;

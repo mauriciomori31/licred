@@ -4,6 +4,23 @@ import FloatingLines from './components/FloatingLines/FloatingLines';
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [isMobile, setIsMobile] = useState(false);
+  const [formData, setFormData] = useState({
+    nome: '',
+    whatsapp: '',
+    mensagem: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error'
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,8 +52,11 @@ function App() {
       <nav className={`glass nav-bar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container nav-container">
           <div className="logo">
-            <span className="logo-text">LICRED</span>
-            <span className="logo-tag">advice solution</span>
+            <img src="/licred.png" alt="Licred Logo" className="logo-image" />
+            <div className="logo-info">
+              <span className="logo-text">LICRED</span>
+              <span className="logo-tag">advice solution</span>
+            </div>
           </div>
           <ul className="nav-links">
             <li><a href="#home">Início</a></li>
@@ -48,7 +68,7 @@ function App() {
             <button onClick={toggleTheme} className="theme-toggle" title="Alternar tema">
               <i data-feather={theme === 'light' ? 'moon' : 'sun'}></i>
             </button>
-            <a href="https://wa.me/5519981680721" className="btn btn-primary">Entrar em contato</a>
+            <a href="#contato" className="btn btn-primary">Entrar em contato</a>
           </div>
           <button className="mobile-menu-btn">
             <i data-feather="menu"></i>
@@ -62,12 +82,12 @@ function App() {
           <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}>
             <FloatingLines 
               enabledWaves={["top","middle","bottom"]}
-              lineCount={5}
-              lineDistance={5}
+              lineCount={isMobile ? [3, 4, 3] : [5, 6, 5]}
+              lineDistance={isMobile ? [8, 8, 8] : [5, 5, 5]}
               bendRadius={5}
               bendStrength={-0.5}
-              interactive={true}
-              parallax={true}
+              interactive={!isMobile}
+              parallax={!isMobile}
               linesGradient={theme === 'light' ? ['#0ced1b', '#07cf39', '#ffffff'] : ['#0ced1b', '#07cf39', '#0F172A']}
             />
           </div>
@@ -164,7 +184,7 @@ function App() {
             </div>
           </div>
           <div className="cta-center">
-            <a href="https://wa.me/5519981680721" className="btn btn-large btn-accent">Quero me livrar das dívidas</a>
+            <a href="#contato" className="btn btn-large btn-accent">Quero me livrar das dívidas</a>
           </div>
         </div>
       </section>
@@ -197,7 +217,7 @@ function App() {
               <li><i data-feather="check"></i> Proteção de patrimônio</li>
               <li><i data-feather="check"></i> Atendimento personalizado</li>
             </ul>
-            <a href="https://wa.me/5519981680721" className="btn btn-primary">Quero falar com um especialista</a>
+            <a href="#contato" className="btn btn-primary">Quero falar com um especialista</a>
           </div>
         </div>
       </section>
@@ -216,26 +236,71 @@ function App() {
                 </div>
                 <div className="detail-item">
                   <i data-feather="phone"></i>
-                  <span>(19) 98168-0721</span>
+                  <span>(19) 98168-2721</span>
                 </div>
                 <div className="social-links">
-                  <a href="#"><i data-feather="facebook"></i></a>
-                  <a href="#"><i data-feather="instagram"></i></a>
-                  <a href="https://wa.me/5519981680721"><i data-feather="message-circle"></i></a>
+                  <a href="https://www.facebook.com/profile.php?id=61567041991518&mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer"><i data-feather="facebook"></i></a>
+                  <a href="https://www.instagram.com/licredsolution/" target="_blank" rel="noopener noreferrer"><i data-feather="instagram"></i></a>
                 </div>
               </div>
             </div>
-            <form className="contact-form">
+            <form className="contact-form" onSubmit={async (e) => {
+              e.preventDefault();
+              setIsSubmitting(true);
+              setSubmitStatus(null);
+              
+              try {
+                const response = await fetch('https://webhookn8n.ntwsaas.app.br/webhook/whatspagina', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify(formData),
+                });
+                
+                if (response.ok) {
+                  setSubmitStatus('success');
+                  setFormData({ nome: '', whatsapp: '', mensagem: '' });
+                } else {
+                  setSubmitStatus('error');
+                }
+              } catch (error) {
+                setSubmitStatus('error');
+              } finally {
+                setIsSubmitting(false);
+              }
+            }}>
               <div className="form-group">
-                <input type="text" placeholder="Seu Nome" required />
+                <input 
+                  type="text" 
+                  placeholder="Seu Nome" 
+                  required 
+                  value={formData.nome}
+                  onChange={(e) => setFormData({...formData, nome: e.target.value})}
+                />
               </div>
               <div className="form-group">
-                <input type="tel" placeholder="Seu WhatsApp" required />
+                <input 
+                  type="tel" 
+                  placeholder="Seu WhatsApp" 
+                  required 
+                  value={formData.whatsapp}
+                  onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
+                />
               </div>
               <div className="form-group">
-                <textarea placeholder="Como podemos te ajudar?" rows="4"></textarea>
+                <textarea 
+                  placeholder="Como podemos te ajudar?" 
+                  rows="4"
+                  value={formData.mensagem}
+                  onChange={(e) => setFormData({...formData, mensagem: e.target.value})}
+                ></textarea>
               </div>
-              <button type="submit" className="btn btn-primary btn-full">Enviar Mensagem</button>
+              <button type="submit" className="btn btn-primary btn-full" disabled={isSubmitting}>
+                {isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}
+              </button>
+              {submitStatus === 'success' && <p style={{ color: 'var(--clr-primary)', marginTop: '1rem', textAlign: 'center' }}>Mensagem enviada com sucesso!</p>}
+              {submitStatus === 'error' && <p style={{ color: 'red', marginTop: '1rem', textAlign: 'center' }}>Ocorreu um erro ao enviar. Tente novamente.</p>}
             </form>
           </div>
         </div>
