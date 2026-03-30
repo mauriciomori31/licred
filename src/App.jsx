@@ -3,7 +3,7 @@ import FloatingLines from './components/FloatingLines/FloatingLines';
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
   const [isMobile, setIsMobile] = useState(false);
   const [formData, setFormData] = useState({
     nome: '',

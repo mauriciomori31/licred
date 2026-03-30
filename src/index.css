@@ -1,24 +1,24 @@
 /* Ported from legacy/index.css and adjusted for React */
 
 :root {
-    /* Color Palette - Light (Default) */
+    /* Color Palette - Dark (Default) */
     --clr-primary: #10B981; /* Emerald Green */
     --clr-primary-light: #34D399;
     --clr-primary-dark: #059669;
     --clr-accent: #F59E0B; /* Amber/Gold for highlights */
     
-    --clr-bg-main: #FFFFFF;
-    --clr-bg-alt: #F8FAFC; 
-    --clr-bg-darkest: #0F172A; 
+    --clr-bg-main: #0F172A;
+    --clr-bg-alt: #1E293B;
+    --clr-bg-darkest: #020617;
     
-    --clr-text-main: #0F172A; 
-    --clr-text-muted: #475569; 
+    --clr-text-main: #F8FAFC;
+    --clr-text-muted: #94A3B8;
     --clr-text-light: #FFFFFF;
     
     /* Premium Glassmorphism */
-    --glass-bg: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(255, 255, 255, 0.6);
-    --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(30, 41, 59, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3);
     --glass-blur: blur(16px);
     
     /* Typography */
@@ -30,17 +30,17 @@
     --transition-slow: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-theme='dark'] {
-    --clr-bg-main: #0F172A;
-    --clr-bg-alt: #1E293B;
-    --clr-bg-darkest: #020617;
+[data-theme='light'] {
+    --clr-bg-main: #FFFFFF;
+    --clr-bg-alt: #F8FAFC;
+    --clr-bg-darkest: #0F172A;
     
-    --clr-text-main: #F8FAFC;
-    --clr-text-muted: #94A3B8;
+    --clr-text-main: #0F172A;
+    --clr-text-muted: #475569;
     
-    --glass-bg: rgba(30, 41, 59, 0.8);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
 }
 
 * {
