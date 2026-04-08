@@ -1,5 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import FloatingLines from './components/FloatingLines/FloatingLines';
+
+function Counter({ target, duration, start, prefix = '', suffix = '' }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!start) return;
+    
+    let startTime;
+    const animate = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      setCount(Math.floor(progress * target));
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+    requestAnimationFrame(animate);
+  }, [start, target, duration]);
+
+  return <span className="elementor-counter-number">{prefix}{count.toLocaleString()}{suffix}</span>;
+}
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
@@ -11,7 +32,9 @@ function App() {
     mensagem: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error'
+  const [submitStatus, setSubmitStatus] = useState(null);
+  const [countersVisible, setCountersVisible] = useState(false);
+  const countersRef = useRef(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -44,6 +67,25 @@ function App() {
     if (window.feather) {
       window.feather.replace();
     }
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setCountersVisible(true);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    if (countersRef.current) {
+      observer.observe(countersRef.current);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -198,21 +240,27 @@ function App() {
         <div className="container about-container">
           <div className="about-image">
             <div className="image-stack">
-              <img src="/about-1.jpg" alt="Licred Atendimento" className="img-1 glass" />
-              <img src="/about-2.jpg" alt="Acordo de Sucesso" className="img-2 glass" />
+              <img src="/Impress-Sublimacao-1.png" alt="Licred Atendimento" className="img-1 glass" />
             </div>
           </div>
           <div className="about-content">
             <h2>Conheça um pouco <span>sobre nós</span></h2>
-            <p>Desde 2007, a LICRED é especialista em acordos bancários, ajudando clientes a negociar suas dívidas de forma ética com escritórios de advocacia. Proporcionamos tranquilidade e segurança, com descontos que podem chegar a 70%.</p>
-            <div className="about-stats">
-              <div className="stat">
-                <span className="num">+2000</span>
-                <span className="label">Negociações Feitas</span>
+            <p>Desde 2007, a LICRED é especialista em acordos bancários, <em>ajudando clientes a negociar suas dívidas</em> de forma eficaz e conciliatória com escritórios de advocacia. Ao longo dos anos, acumulamos vasta experiência, proporcionando tranquilidade e segurança aos nossos clientes, com descontos que podem chegar até 70% nas negociações.</p>
+            <br />
+            <p>Com inúmeros acordos realizados, acompanhamos todo o processo desde a análise inicial até a conclusão, garantindo a baixa do gravame e a exclusão do nome nos órgãos de proteção ao crédito. Nossa missão é evitar que você perca seu bem, seja carro, moto ou caminhão, oferecendo soluções personalizadas para revisar contratos, reduzir parcelas e assegurar que seus direitos sejam respeitados.</p>
+            <div className="about-stats" ref={countersRef}>
+              <div className="stat elementor-counter">
+                <div className="elementor-counter-title">Negociações Feitas</div>
+                <div className="elementor-counter-number-wrapper">
+                  <span className="elementor-counter-number-prefix">+</span>
+                  <Counter target={2000} duration={2000} start={countersVisible} />
+                </div>
               </div>
-              <div className="stat">
-                <span className="num">100%</span>
-                <span className="label">De Satisfação</span>
+              <div className="stat elementor-counter">
+                <div className="elementor-counter-title">De Satisfação</div>
+                <div className="elementor-counter-number-wrapper">
+                  <Counter target={100} duration={2000} start={countersVisible} suffix="%" />
+                </div>
               </div>
             </div>
             <ul className="benefits-list">
