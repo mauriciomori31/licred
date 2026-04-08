@@ -27,7 +27,7 @@ npm run preview # Preview production build
 
 - Feather Icons: loaded from CDN in `index.html`
 - Fonts: Google Fonts (Inter, Outfit)
-- Video: hosted at `https://licred.com/wp-content/uploads/2024/11/LICRED.mp4`
+- Video: served from `public/LICRED.mp4`
 - Form submission: POST to `https://webhookn8n.ntwsaas.app.br/webhook/whatspagina`
 
 ## Available Skills

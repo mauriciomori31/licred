@@ -151,7 +151,7 @@ function App() {
           <div className="hero-visual">
             <div className="video-container glass" style={{ boxShadow: '0 20px 50px -20px rgba(16, 185, 129, 0.5)' }}>
               <video className="video-element" controls poster="licred.png" autoPlay muted loop playsInline>
-                <source src="https://licred.com/wp-content/uploads/2024/11/LICRED.mp4" type="video/mp4" />
+                <source src="/LICRED.mp4" type="video/mp4" />
                 Seu navegador não suporta o formato de vídeo.
               </video>
             </div>
