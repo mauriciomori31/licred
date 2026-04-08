@@ -68,6 +68,10 @@ function App() {
             <button onClick={toggleTheme} className="theme-toggle" title="Alternar tema">
               <i data-feather={theme === 'light' ? 'moon' : 'sun'}></i>
             </button>
+            <a href="#indicacoes" className="btn btn-warning">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-award"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              Indique e Ganhe
+            </a>
             <a href="#contato" className="btn btn-primary">Entrar em contato</a>
           </div>
           <button className="mobile-menu-btn">
@@ -217,7 +221,43 @@ function App() {
               <li><i data-feather="check"></i> Proteção de patrimônio</li>
               <li><i data-feather="check"></i> Atendimento personalizado</li>
             </ul>
-            <a href="#contato" className="btn btn-primary">Quero falar com um especialista</a>
+            <a href="https://solucao.licred.com" target="_blank" rel="noopener noreferrer" className="btn btn-primary">Quero falar com um especialista</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Indications Section */}
+      <section id="indicacoes" className="indications">
+        <div className="container">
+          <div className="section-header">
+            <h2>Indique e Ganhe</h2>
+            <p>Indique um amigo e ganhe vantagens exclusivas ao ajudá-lo a sair das dividas.</p>
+          </div>
+          <div className="indications-grid glass">
+            <div className="indication-card">
+              <div className="indication-icon">
+                <i data-feather="gift"></i>
+              </div>
+              <h4>Indique um Amigo</h4>
+              <p>Compartilhe nossa serviços com quem precisa de ajuda financeira.</p>
+            </div>
+            <div className="indication-card">
+              <div className="indication-icon">
+                <i data-feather="users"></i>
+              </div>
+              <h4>Seu amigo economiza</h4>
+              <p>Seu amigo também ganha descontos de até 70% em suas dividas.</p>
+            </div>
+            <div className="indication-card">
+              <div className="indication-icon">
+                <i data-feather="star"></i>
+              </div>
+              <h4>Você é recompensado</h4>
+              <p>Ganhe beneficios exclusivos ao indicar clientes para nos.</p>
+            </div>
+          </div>
+          <div className="cta-center">
+            <a href="https://chat.whatsapp.com/D6C96ztiJ0jBXOphMAv42k?mode=gi_t" target="_blank" rel="noopener noreferrer" className="btn btn-large btn-warning">Quero Indicar um Amigo</a>
           </div>
         </div>
       </section>

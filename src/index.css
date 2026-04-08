@@ -260,9 +260,25 @@ button {
     color: var(--clr-primary);
 }
 
-.btn-accent {
-    background-color: var(--clr-accent);
-    color: var(--clr-bg-darkest);
+.btn-warning {
+    background-color: #f59e0b;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-warning:hover {
+    background-color: #d97706;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+}
+
+.btn-warning svg {
+    width: 20px;
+    height: 20px;
 }
 
 .btn-accent:hover {
@@ -534,6 +550,68 @@ section {
 .benefits-list i {
     color: var(--clr-primary);
     width: 20px;
+}
+
+/* Indications Section */
+.indications {
+    padding: 6rem 0;
+    background: var(--clr-bg-alt);
+}
+
+.indications-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+    padding: 3rem;
+    border-radius: 40px;
+}
+
+.indication-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 20px;
+    background: var(--clr-bg-main);
+    transition: all 0.3s ease;
+}
+
+.indication-card:hover {
+    transform: translateY(-10px);
+}
+
+.indication-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+    color: white;
+}
+
+.indication-icon i {
+    width: 40px;
+    height: 40px;
+}
+
+.indication-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--clr-text);
+}
+
+.indication-card p {
+    color: var(--clr-text-light);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .indications-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
 }
 
 /* Contact Section */
